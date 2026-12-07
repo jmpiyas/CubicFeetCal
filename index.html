@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cool Cubic · Mobile</title>
+    <style>
+        /* Mobile-first · clean & dark cubic */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0b1219;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 12px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .calculator {
+            background: #1f2a33;
+            border-radius: 38px;
+            padding: 24px 20px 28px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(2px);
+            border: 1px solid #3b4a55;
+        }
+
+        .calculator form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #hd {
+            text-align: center;
+            color: #f0f7ff;
+            font-weight: 500;
+            font-size: 1.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-shadow: 0 4px 10px rgba(0, 200, 255, 0.3);
+            background: linear-gradient(135deg, #b3e5ff, #d9f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .display {
+            background: #0f1a21;
+            border-radius: 26px;
+            padding: 16px 18px;
+            margin: 0 0 12px 0;
+            box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.6), 0 1px 0 #5e7688;
+            border: 1px solid #2a3b48;
+            transition: all 0.1s;
+        }
+
+        #lblDisp {
+            display: block;
+            color: #9bb7cc;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        #display {
+            display: block;
+            color: #ffffff;
+            font-size: 2.6rem;
+            font-weight: 500;
+            line-height: 1.2;
+            min-height: 3.4rem;
+            word-break: break-all;
+            text-align: right;
+            padding: 2px 0;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+        }
+
+        #cbf {
+            display: block;
+            color: #ffde7a;
+            font-size: 1.6rem;
+            font-weight: 600;
+            text-align: right;
+            margin-top: 12px;
+            min-height: 2.6rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 12px rgba(255, 220, 100, 0.5);
+            border-top: 1px dashed #445b6b;
+            padding-top: 12px;
+            word-break: break-word;
+        }
+
+        /* Button grid — mobile friendly */
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .calculator form input[type="button"] {
+            flex: 1;
+            border: none;
+            outline: none;
+            height: 68px;
+            border-radius: 30px;
+            background: #25323e;
+            color: #eef7ff;
+            font-size: 1.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #0d151d, 0 10px 18px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            transition: transform 0.08s, box-shadow 0.1s, background 0.1s;
+            border: 1px solid #3f5060;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        /* special colors for functional buttons */
+        .calculator form input[value="AC"],
+        .calculator form input[value="DEL"],
+        .calculator form input[value="-"] {
+            background: #2f4050;
+            color: #c6e4ff;
+            font-weight: 600;
+        }
+
+        .calculator form input[value="AC"] {
+            background: #3d2e3a;
+            color: #ffb0b0;
+            border-color: #694f5e;
+        }
+
+        .calculator form input[value="DEL"] {
+            background: #3d3530;
+            color: #ffcc99;
+            border-color: #695e4f;
+        }
+
+        /* hover / active effect */
+        .calculator form input[type="button"]:hover {
+            background: #2f4050;
+            color: #ffffff;
+            transform: scale(0.98);
+            box-shadow: 0 4px 0 #0d151d, 0 8px 16px rgba(0, 0, 0, 0.6);
+        }
+
+        .calculator form input[type="button"]:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #0d151d, 0 6px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* remove margin from original input */
+        .calculator form input {
+            margin: 0;
+            width: auto;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        /* override for display labels etc */
+        form .display {
+            display: block;
+            margin: 0 0 10px 0;
+            width: 100%;
+        }
+
+        /* last row tweak */
+        .row:last-child {
+            margin-bottom: 0;
+        }
+
+        /* small adjustment for zero row */
+        .row .double {
+            flex: 1;
+        }
+
+        /* ensure zero and 00 are good */
+        .calculator form input[value="00"],
+        .calculator form input[value="0"] {
+            font-size: 1.6rem;
+        }
+
+        /* mobile landscape & small devices */
+        @media (max-width: 380px) {
+            .calculator {
+                padding: 18px 14px 22px;
+            }
+            .calculator form input[type="button"] {
+                height: 60px;
+                font-size: 1.3rem;
+                border-radius: 24px;
+            }
+            #display {
+                font-size: 2.2rem;
+            }
+            #cbf {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <form onsubmit="return false;">
+                <h1 id="hd">Cool Cubic</h1>
+                <div class="display">
+                    <label id="lblDisp">Size : Length - Round</label>
+                    <label id="display"></label>
+                    <label id="cbf"></label>
+                </div>
+
+                <!-- Row 1: AC, DEL, minus -->
+                <div class="row">
+                    <input type="button" value="AC" onclick="Allclear()">
+                    <input type="button" value="DEL" onclick="delLast()">
+                    <input type="button" value="-" onclick="addToDisplay('-')">
+                </div>
+
+                <!-- Row 2: 7 8 9 -->
+                <div class="row">
+                    <input type="button" value="7" onclick="addToDisplay(7)">
+                    <input type="button" value="8" onclick="addToDisplay(8)">
+                    <input type="button" value="9" onclick="addToDisplay(9)">
+                </div>
+
+                <!-- Row 3: 4 5 6 -->
+                <div class="row">
+                    <input type="button" value="4" onclick="addToDisplay(4)">
+                    <input type="button" value="5" onclick="addToDisplay(5)">
+                    <input type="button" value="6" onclick="addToDisplay(6)">
+                </div>
+
+                <!-- Row 4: 1 2 3 -->
+                <div class="row">
+                    <input type="button" value="1" onclick="addToDisplay(1)">
+                    <input type="button" value="2" onclick="addToDisplay(2)">
+                    <input type="button" value="3" onclick="addToDisplay(3)">
+                </div>
+
+                <!-- Row 5: 00  0 (with empty space or full width?) original had 00 and 0 -->
+                <div class="row">
+                    <input type="button" value="00" onclick="addToDisplay('00')" style="flex: 1;">
+                    <input type="button" value="0" onclick="addToDisplay(0)" style="flex: 1;">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile cubic calculator · precision & realtime
+        function addToDisplay(n) {
+            let cb = document.getElementById("display");
+            // prevent leading minus issues: allow only if string is empty or just "-"
+            let current = cb.innerHTML;
+            // if current ends with '-' and user tries to add '-' again, prevent '--'? we can allow but normalization
+            // but keep simple: we allow and then normalize in cal_cubic. But don't allow more than 2 '-'
+            if (n === '-' && current.includes('-')) {
+                // if a minus already exists, ignore new minus (avoid multiple)
+                // but original allowed multiple -- then replaceAll -- with -
+                // we can still allow for user but for better UX, only allow one minus.
+                // we'll keep original logic but block if already has '-' to avoid confusion
+                if (current.indexOf('-') !== -1) return; // only one minus allowed
+            }
+            // prevent empty display then minus? allowed (negative? not needed) but original allowed
+            // if current is empty and n === '00' or 0? fine
+            cb.innerHTML = current + n;
+            cal_cubic();
+        }
+
+        function delLast() {
+            let cb = document.getElementById("display");
+            let cc = cb.innerHTML;
+            cb.innerHTML = cc.slice(0, cc.length - 1);
+            cal_cubic();
+        }
+
+        function Allclear() {
+            let cb = document.getElementById("display");
+            cb.innerHTML = "";
+            let cbft = document.getElementById("cbf");
+            cbft.innerHTML = "";
+        }
+
+        function cal_cubic() {
+            let cb = document.getElementById("display");
+            let cbf = document.getElementById("cbf");
+            let raw = cb.innerHTML.trim();
+
+            // if empty -> clear cubic
+            if (raw === "") {
+                cbf.innerHTML = "";
+                return;
+            }
+
+            // Normalize: replace multiple minus with single (original replaceAll("--","-"))
+            let normalized = raw.replaceAll("--", "-");
+
+            // Optional: remove leading minus? but we keep it
+            // If contains minus
+            if (normalized.includes("-")) {
+                let dpn = normalized.indexOf("-");
+
+                // if minus is at index 0 or no inches part (length <= dpn+1) => clear
+                // original condition: dpn != 0 && length > dpn+2 => need at least two characters after minus? 
+                // They used cbb.length > dpn+2 -> meaning after minus there are at least 2 characters (e.g., "5-12" length 4, dpn=1, dpn+2=3, 4>3 ok)
+                // but if "5-1" length 3, dpn+2=3, 3>3 false -> no calc. we want to allow 5-1 (1 inch) => so we adjust to > dpn+1 (at least one digit after minus)
+                // Use > dpn+1 to allow single digit inches.
+                if (dpn !== 0 && normalized.length > dpn + 1) {
+                    let ftStr = normalized.slice(0, dpn);
+                    let inStr = normalized.slice(dpn + 1);
+
+                    // ensure ft and in are numeric (they should be)
+                    let ft = parseFloat(ftStr);
+                    let inch = parseFloat(inStr);
+
+                    // if parsing fails, clear
+                    if (isNaN(ft) || isNaN(inch)) {
+                        cbf.innerHTML = "";
+                        return;
+                    }
+
+                    // cubic feet: ft * inch * inch / 2304 (as per original)
+                    let cubf = ft * inch * inch / 2304;
+                    let f = Math.floor(cubf);
+                    let i = Math.floor((cubf - f) * 12);
+
+                    cbf.innerHTML = `Cubic Feet : ${f} ' - ${i} " `;
+                } else {
+                    cbf.innerHTML = "";
+                }
+            } else {
+                // no minus → clear
+                cbf.innerHTML = "";
+            }
+        }
+
+        // Re-run calculation on page load (in case of prefill)
+        window.addEventListener('DOMContentLoaded', () => {
+            // ensure display is empty
+            document.getElementById('display').innerHTML = '';
+            document.getElementById('cbf').innerHTML = '';
+        });
+    </script>
+</body>
+</html>
